@@ -1,5 +1,13 @@
 
+import os
+import sys
 import customtkinter as ctk
+def resource_path(filename):
+    if getattr(sys, "frozen", False):
+        base_path = sys._MEIPASS
+    else:
+        base_path = os.path.dirname(os.path.abspath(__file__))
+    return os.path.join(base_path, filename)
 
 ctk.set_appearance_mode("dark")
 
@@ -46,6 +54,7 @@ SPECIALTIES = {
 }
 
 app = ctk.CTk()
+app.iconbitmap(resource_path("nightshade.ico"))
 app.title("ЕКЭБ Калькулятор")
 app.geometry("850x700")
 app.minsize(400, 350)
